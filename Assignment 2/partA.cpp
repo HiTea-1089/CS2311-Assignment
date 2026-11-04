@@ -1,6 +1,4 @@
 // Assignment 2 - Part A: Header Encoding
-// The program reads a header and one character.
-// It prints the key of every occurrence of the character in the header.
 
 #include <iostream>
 #include <cstring>
@@ -11,15 +9,10 @@ const int MAX_HEADER = 300;
 const int MAX_LINE = 300;
 const int MAX_KEY = 10;
 
-// getKey writes the key of the character at the index in the header.
-// The first key has one digit. The next three keys have two digits.
-// The next seven keys have three digits. The order continues.
-// The keys of the same length are in the order of the binary value.
-// The key with only '0's does not exist.
 void getKey(int index, char key[])
 {
     int length = 1;
-    int count = 1;  // The number of keys with the current length.
+    int count = 1;  // 目前長度的密鑰數目
 
     while (index >= count) {
         index = index - count;
@@ -35,8 +28,6 @@ void getKey(int index, char key[])
     key[length] = '\0';
 }
 
-// removeCarriageReturn removes the carriage return at the end of the line.
-// The spaces are not removed. The spaces can be part of the header.
 void removeCarriageReturn(char line[])
 {
     int length = strlen(line);
@@ -46,8 +37,6 @@ void removeCarriageReturn(char line[])
     }
 }
 
-// readHeader reads the header from the input.
-// The function removes the text of the prompt if the prompt is in the input.
 void readHeader(char header[])
 {
     cin.getline(header, MAX_HEADER);
@@ -67,9 +56,6 @@ void readHeader(char header[])
     }
 }
 
-// readCharacter reads the character from the input.
-// The function removes the text of the prompt if the prompt is in the input.
-// The function returns the space if the input has an empty line.
 char readCharacter()
 {
     char line[MAX_LINE];
@@ -86,7 +72,7 @@ char readCharacter()
         return line[0];
     }
 
-    // The character is on the next line.
+    // 字元在下一行。
     line[0] = '\0';
     if (cin.getline(line, MAX_LINE)) {
         removeCarriageReturn(line);
@@ -95,7 +81,7 @@ char readCharacter()
         }
     }
 
-    // The input has an empty line. The character is the space.
+    // 輸入是一個空行。這個字元是空格。
     return ' ';
 }
 
@@ -112,8 +98,8 @@ int main()
     target = readCharacter();
     cout << endl;
 
-    // The header can have the same character at more than one place.
-    // Each place has its own key.
+    // 標題可以在多個位置出現相同的字元。
+    // 每個位置都有自己的密鑰。
     for (int i = 0; i < (int)strlen(header); i++) {
         if (header[i] == target) {
             getKey(i, key);

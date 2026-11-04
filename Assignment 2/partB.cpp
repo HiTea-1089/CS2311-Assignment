@@ -1,6 +1,4 @@
 // Assignment 2 - Part B: Message Decoding
-// The program reads a header and an encoded message.
-// It decodes the message and prints the decoded message.
 
 #include <iostream>
 #include <cstring>
@@ -17,12 +15,9 @@ char code[MAX_CODE];
 int codeLength = 0;
 int codePos = 0;
 
-// offsetOf[L] is the index of the first key with the length L.
-// The keys with the length L are the binary values from 1 to 2^L - 1.
+// 長度為 L 的密鑰，其二進位值由 1 到 2^L - 1。
 int offsetOf[8];
 
-// removeCarriageReturn removes the carriage return at the end of the line.
-// The spaces are not removed. The spaces can be part of the header.
 void removeCarriageReturn(char line[])
 {
     int length = strlen(line);
@@ -32,8 +27,6 @@ void removeCarriageReturn(char line[])
     }
 }
 
-// readHeader reads the header from the input.
-// The function removes the text of the prompt if the prompt is in the input.
 void readHeader()
 {
     cin.getline(header, MAX_HEADER);
@@ -53,9 +46,6 @@ void readHeader()
     }
 }
 
-// readCodeLine reads one line of the encoded message.
-// The digits of the line are added to the end of the code.
-// The function returns false if there is no more input.
 bool readCodeLine()
 {
     char line[MAX_LINE];
@@ -78,15 +68,13 @@ bool readCodeLine()
             }
         }
 
-        // The lines with no digits have no data. The function reads the next line.
+        // 沒有數字的行不含資料。函式會讀取下一行。
         if (hasDigit) {
             return true;
         }
     }
 }
 
-// ensureDigits makes sure that the code has at least the number of digits.
-// The function returns false if the code ends before this happens.
 bool ensureDigits(int number)
 {
     while (codeLength - codePos < number) {
@@ -97,8 +85,6 @@ bool ensureDigits(int number)
     return true;
 }
 
-// readBits reads the number of bits from the code.
-// The function returns false if the code ends before this happens.
 bool readBits(int number, int &value)
 {
     if (!ensureDigits(number)) {
@@ -118,8 +104,6 @@ int main()
     cout << "Enter Header:" << endl;
     readHeader();
 
-    // The first key with the length 1 has the index 0.
-    // The next keys have the length 2. The next keys have the length 3.
     offsetOf[1] = 0;
     for (int length = 2; length <= 7; length++) {
         offsetOf[length] = offsetOf[length - 1] + (1 << (length - 1)) - 1;
@@ -128,22 +112,18 @@ int main()
     cout << "Enter code:" << endl;
     readCodeLine();
 
-    // The message has many segments.
-    // Each segment starts with the 3 digits of the length of the keys.
-    // The segment ends with the zeros of the same length.
-    // The message ends with the digits "000".
     while (true) {
         int keyLength = 0;
         if (!readBits(3, keyLength)) {
             break;
         }
 
-        // The digits "000" end the message.
+        // 數字 "000" 結束訊息。
         if (keyLength == 0) {
             break;
         }
 
-        // The keys have a maximum length of 7.
+        // 密鑰的最大長度是 7。
         if (keyLength > 7) {
             break;
         }
@@ -154,7 +134,7 @@ int main()
                 break;
             }
 
-            // The zeros of the key length end the segment.
+            // 與密鑰長度相同的 '0' 結束這個區段。
             if (value == 0) {
                 break;
             }
