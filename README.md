@@ -139,20 +139,20 @@ The header can have repeated characters. Each occurrence of a character has its 
 
 ### Part A — Header Encoding
 
-The program reads a header and one character. The program prints the key of every occurrence of the character in the header. The program prints one key on each line.
+The program reads a header and one character. The program prints the key of every occurrence of the character in the header. The first key is on the same line as the prompt. Each other key is on a new line.
 
 Example input:
 
 ```
-Enter Header:
 n(X+# $90\"?
-Character?$
+$
 ```
 
 Example output:
 
 ```
-011
+Enter Header:
+Character?011
 ```
 
 The character `#` occurs two times in the header. Each occurrence has its own key.
@@ -160,15 +160,15 @@ The character `#` occurs two times in the header. Each occurrence has its own ke
 Example input:
 
 ```
-Enter Header:
 n(X+# $90\"?#
-Character?#
+#
 ```
 
 Example output:
 
 ```
-001
+Enter Header:
+Character?001
 0010
 ```
 
@@ -183,39 +183,37 @@ For example, the segment `010 10 01 00` has a key length of 2. The keys `10` and
 Example input:
 
 ```
-Enter Header:
 n(X+# $90\"?
-Enter code:
 011001010100000001100111110000101000000
 ```
 
 Example output:
 
 ```
+Enter Header:
+Enter code:
 # 9n"X
 ```
 
 Example input:
 
 ```
-Enter Header:
 :-+ lkC
-Enter code:
 011011000010101000000
 ```
 
 Example output:
 
 ```
+Enter Header:
+Enter code:
 C++
 ```
 
 Example input:
 
 ```
-Enter Header:
 =>?@A pqrstuv !"#$EFSTCabgh673rs-./01cde92ieo83r
-Enter code:
 100110010100000101100000010001011010110000010000110000101100010011000000100001111010000
 011010000100111100001011011001110000001001101000001111100010000110000101011001001100000
 100000100001011011000000011110000101011100000010001000000000
@@ -224,5 +222,15 @@ Enter code:
 Example output:
 
 ```
+Enter Header:
+Enter code:
 CS2311 is a great course!
 ```
+
+### Notes on the Output Format
+
+The program prints the prompts. The program does not print the input again.
+
+The program prints the prompt `Enter Header:` and then a new line. The program prints the prompt `Character?` and then the first key on the same line. The program prints the prompt `Enter code:` and then a new line. The decoded message is on the next line.
+
+The program reads the encoded message from one line or from many lines. The program accepts both ways.

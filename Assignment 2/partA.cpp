@@ -96,10 +96,10 @@ int main()
 
     cout << "Character?";
     target = readCharacter();
-    cout << endl;
 
     // 標題可以在多個位置出現相同的字元。
     // 每個位置都有自己的密鑰。
+    // 第一個密鑰緊接在 "Character?" 之後。之後的密鑰各自佔一行。
     for (int i = 0; i < (int)strlen(header); i++) {
         if (header[i] == target) {
             getKey(i, key);

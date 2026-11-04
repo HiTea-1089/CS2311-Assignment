@@ -109,6 +109,7 @@ int main()
         offsetOf[length] = offsetOf[length - 1] + (1 << (length - 1)) - 1;
     }
 
+    // 提示文字之後要換行。解碼出來的訊息在下一行。
     cout << "Enter code:" << endl;
     readCodeLine();
 
@@ -143,8 +144,6 @@ int main()
             cout << header[index];
         }
     }
-
-    cout << endl;
 
     return 0;
 }
